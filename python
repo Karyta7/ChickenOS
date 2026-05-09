@@ -1,0 +1,58 @@
+print("========================")
+print("  Welcome to ChickenOS!")
+print("========================")
+files = {}
+while True:
+    cmd = input("Enter command (type help to see commands).\n")
+    if cmd == "help":
+        print(" about - shows you information about system")
+        print(" assistant - you can talk with the Chicken assistant")
+        print(" file - shows you all your files")
+        print(" makefile - create a file")
+        print(" read - read a file")
+        print(" exit - to shut down the OS")
+    elif cmd == "about":
+        print("ChickenOS v 1.0")
+    elif cmd == "assistant":
+        assist = input(
+            "Hi! I am Chicken assistant. How can I help you?\n"
+            "type:\n"
+            "1 - Tell you a joke.\n"
+        )
+        if assist == "1":
+            print("How do you call a human without a body and a nose?")
+            print("Nobody knows! Haha")
+    elif cmd == "makefile":
+        filename = input("Enter file name:\n")
+        if filename in files:
+            print("File already exists.")
+        else:
+            content = input("Write something in the file:\n")
+            files[filename] = content
+            print("File created successfully.")
+    elif cmd == "file":
+        if len(files) == 0:
+            print("No files found.")
+        else:
+            print("Files:")
+            for name in files:
+                print("-", name)
+    elif cmd == "read":
+        filename = input("Enter file name to read:\n")
+
+        if filename in files:
+            print("Contents of", filename)
+            print(files[filename])
+        else:
+            print("File not found.")
+    elif cmd == "exit":
+        print("Shutting down ChickenOS...")
+        break
+    elif cmd == "chicken":
+        print(
+            "Oh! So you know the secret command.\n"
+            "Go to this website to get a prize:\n"
+            "https://crack-and-win.base44.app"
+        )
+    else:
+        print("Unknown command.")
